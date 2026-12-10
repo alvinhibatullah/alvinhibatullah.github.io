@@ -1,108 +1,758 @@
 <!DOCTYPE html>
-<html lang="id">
-  <head>
-    <meta charset="UTF-8" />
-    <title>Profil Mahasiswa</title>
-    <style>
-      body {
-        font-family: Arial, sans-serif;
-        text-align: center;
-      }
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alvin Hibatullah (VixhVrios) — Software Developer &amp; Data / BI</title>
+  <meta
+    name="description"
+    content="Portofolio dan profil web Alvin Hibatullah (VixhVrios) — Software Developer (Android Studio & Web) serta Data & Business Intelligence (Power BI & Looker Studio), S1 Sistem Informasi Telkom University."
+  />
+  <meta property="og:title" content="Alvin Hibatullah (VixhVrios) — Software Developer & Data / BI" />
+  <meta
+    property="og:description"
+    content="Software Developer (Android Studio & Web) serta Data & Business Intelligence (Power BI & Looker Studio)."
+  />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://alvinhibatullah.github.io/" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+  <script>
+    document.documentElement.classList.add("js");
+    try {
+      var t = localStorage.getItem("vixh-theme");
+      if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <canvas id="ambientCanvas" class="ambient-canvas" aria-hidden="true"></canvas>
 
-      table,
-      th,
-      td {
-        border: 1px solid black;
-        border-collapse: collapse;
-        margin: auto;
-      }
+  <header class="site-header" id="top">
+    <div class="container nav-inner">
+      <a href="#top" class="brand" aria-label="Kembali ke atas">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>VixhVrios</span>
+      </a>
 
-      td,
-      th {
-        padding: 8px;
-        text-align: left;
-      }
+      <nav class="nav-links" aria-label="Navigasi utama">
+        <a href="#tentang">Tentang</a>
+        <a href="#keahlian">Keahlian</a>
+        <a href="#proyek">Proyek</a>
+        <a href="#kontak">Kontak</a>
+      </nav>
 
-      th {
-        width: 30px;
-        text-align: center;
-      }
+      <div class="nav-actions">
+        <button
+          id="themeToggle"
+          class="icon-btn"
+          type="button"
+          aria-label="Ganti tema gelap atau terang"
+          title="Ganti tema"
+        >
+          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
 
-      .profile-pic {
-        width: 120px;
-        height: 120px;
-        border-radius: 50%;
-        object-fit: cover;
-        border: 2px solid black;
-        margin: 15px;
-      }
+        <a
+          href="https://www.linkedin.com/in/alvin-hibatullah-b67322328"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="nav-cta"
+        >
+          LinkedIn <span aria-hidden="true">↗</span>
+        </a>
 
-      .social-icons {
-        margin-top: 15px;
-      }
-
-      .social-icons a {
-        display: inline-block;
-        width: 50px;
-        height: 50px;
-        margin: 5px;
-        border-radius: 50%;
-        border: 1px solid black;
-        text-align: center;
-        line-height: 50px;
-        text-decoration: none;
-        font-size: 14px;
-        color: black;
-        background-color: #f2f2f2;
-      }
-
-      .social-icons a:hover {
-        background-color: lightgray;
-      }
-    </style>
-  </head>
-  <body>
-    <h2>Profil Mahasiswa</h2>
-
-    <img src="WhatsApp Image 2025-09-27 at 12.44.14_08305ecb.jpg" alt="Foto Profil" class="profile-pic" />
-
-    <table style="width: 60%">
-      <tr>
-        <td>Nama</td>
-        <th>:</th>
-        <td>Alvin Hibatullah</td>
-      </tr>
-      <tr>
-        <td>NIM</td>
-        <th>:</th>
-        <td><b>102022430022</b></td>
-      </tr>
-      <tr>
-        <td>Fakultas</td>
-        <th>:</th>
-        <td><i>Rekayasa Industri</i></td>
-      </tr>
-      <tr>
-        <td>Program Studi</td>
-        <th>:</th>
-        <td><u>S1 Sistem Informasi</u></td>
-      </tr>
-      <tr>
-        <td>Angkatan</td>
-        <th>:</th>
-        <td>2024</td>
-      </tr>
-    </table>
-
-    <div class="social-icons">
-      <a href="https://twitter.com" target="_blank">X</a>
-      <a href="https://github.com/alvinhibatullah" target="_blank">GH</a>
-      <a
-        href="https://www.instagram.com/alvin.hibatullah?igsh=djg5cTJyY2o2bzkx"
-        target="_blank"
-        >IG</a
-      >
-      <a href="https://telkomuniversity.ac.id" target="_blank">Web</a>
+        <button
+          id="menuToggle"
+          class="icon-btn menu-btn"
+          type="button"
+          aria-label="Buka menu navigasi"
+          aria-expanded="false"
+          aria-controls="mobileMenu"
+        >
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16"></path>
+          </svg>
+        </button>
+      </div>
     </div>
-  </body>
+
+    <div id="mobileMenu" class="mobile-menu" hidden>
+      <a href="#tentang">Tentang</a>
+      <a href="#keahlian">Keahlian</a>
+      <a href="#proyek">Proyek</a>
+      <a href="#kontak">Kontak</a>
+      <a href="https://www.linkedin.com/in/alvin-hibatullah-b67322328" target="_blank" rel="noopener noreferrer" class="mobile-linkedin">
+        LinkedIn ↗
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <div class="status-pill">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span>Terbuka untuk kolaborasi &amp; proyek</span>
+          </div>
+
+          <h1 class="hero-title">
+            Alvin<br />Hibatullah
+          </h1>
+
+          <p class="hero-role">
+            Software Developer <span>(Android &amp; Web)</span> · Data &amp; Business Intelligence
+          </p>
+
+          <p class="hero-desc">
+            Mahasiswa <strong>S1 Sistem Informasi, Telkom University</strong> yang membangun aplikasi mobile
+            lewat <strong>Android Studio / Flutter</strong> dan website <em>full-stack</em>, mengolah serta
+            memvisualisasikan data menggunakan <strong>Power BI</strong> dan <strong>Looker Studio</strong>,
+            serta adaptif bekerja dengan berbagai perangkat lunak lintas proyek.
+          </p>
+
+          <div class="hero-actions">
+            <a
+              href="https://www.linkedin.com/in/alvin-hibatullah-b67322328"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-primary"
+            >
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true">
+                <path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z"/>
+              </svg>
+              <span>Terhubung di LinkedIn</span>
+            </a>
+            <a href="#proyek" class="btn btn-secondary">
+              Lihat Proyek <span aria-hidden="true">↓</span>
+            </a>
+            <a
+              href="https://github.com/alvinhibatullah"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-ghost"
+            >
+              GitHub <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+
+          <dl class="hero-metrics">
+            <div>
+              <dt>Repositori Publik</dt>
+              <dd>19</dd>
+            </div>
+            <div>
+              <dt>Fokus Bidang</dt>
+              <dd>Data &amp; Dev</dd>
+            </div>
+            <div>
+              <dt>Angkatan</dt>
+              <dd>2024</dd>
+            </div>
+          </dl>
+        </div>
+
+        <figure class="hero-portrait reveal">
+          <div class="portrait-frame">
+            <img
+              src="WhatsApp%20Image%202025-09-27%20at%2012.44.14_08305ecb.jpg"
+              alt="Foto profil Alvin Hibatullah"
+              loading="eager"
+              decoding="async"
+            />
+            <div class="portrait-vignette" aria-hidden="true"></div>
+            <figcaption class="portrait-caption">
+              <span class="caption-name">@alvinhibatullah</span>
+              <span class="caption-id">FRI · TELKOM UNIV</span>
+            </figcaption>
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <!-- TENTANG & BIODATA -->
+    <section class="section" id="tentang">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">01 / Tentang</span>
+          <h2>Perpaduan analisis data dan rekayasa perangkat lunak.</h2>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-prose reveal">
+            <p>
+              Halo, saya <strong>Alvin Hibatullah</strong> — dikenal juga sebagai <strong>VixhVrios</strong>
+              di GitHub. Saat ini saya menempuh pendidikan <strong>S1 Sistem Informasi</strong> di
+              <strong>Fakultas Rekayasa Industri, Telkom University</strong>.
+            </p>
+            <p>
+              Ketertarikan utama saya berada di dua jalur yang saling menguatkan: mengolah data menjadi
+              wawasan dan <em>dashboard</em> yang mudah dibaca dengan <strong>Power BI</strong> dan
+              <strong>Looker Studio</strong>, serta merancang langsung aplikasi nyata — mulai dari aplikasi
+              Android di <strong>Android Studio / Flutter</strong>, layanan web dan REST API dengan
+              <strong>Laravel</strong> dan <strong>React</strong>, hingga eksperimen <em>computer vision</em>
+              berbasis Python.
+            </p>
+            <p>
+              Saya juga terbiasa mempelajari dan mengoperasikan berbagai perangkat lunak secara cepat
+              agar solusi yang dibangun selalu sesuai dengan kebutuhan tim maupun pengguna.
+            </p>
+          </div>
+
+          <div class="info-card reveal">
+            <div class="info-row">
+              <span class="info-label">Nama Lengkap</span>
+              <span class="info-value">Alvin Hibatullah</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">Handle / Alias</span>
+              <span class="info-value mono">VixhVrios · @alvinhibatullah</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">NIM</span>
+              <span class="info-value mono">102022430022</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">Program Studi</span>
+              <span class="info-value">S1 Sistem Informasi</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">Fakultas</span>
+              <span class="info-value">Fakultas Rekayasa Industri</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">Institusi</span>
+              <span class="info-value">Telkom University (Angkatan 2024)</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">LinkedIn</span>
+              <a
+                class="info-value info-link"
+                href="https://www.linkedin.com/in/alvin-hibatullah-b67322328"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                alvin-hibatullah ↗
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- KEAHLIAN -->
+    <section class="section" id="keahlian">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">02 / Profesi &amp; Keahlian</span>
+          <h2>Bidang kerja dan perangkat yang biasa saya gunakan.</h2>
+        </div>
+
+        <div class="skills-grid">
+          <article class="skill-card skill-card--wide reveal">
+            <div class="skill-top">
+              <span class="skill-index">01</span>
+              <span class="skill-tag">Core Focus</span>
+            </div>
+            <h3>Data &amp; Business Intelligence</h3>
+            <p>
+              Pengolahan, pembersihan, <em>Exploratory Data Analysis</em> (EDA), pemodelan
+              <em>data mining</em> (CRISP-DM), serta visualisasi laporan &amp; <em>dashboard</em>
+              interaktif untuk pengambilan keputusan.
+            </p>
+            <ul class="chip-list">
+              <li>Power BI</li>
+              <li>Looker Studio</li>
+              <li>Python</li>
+              <li>Pandas</li>
+              <li>Scikit-learn</li>
+              <li>Jupyter Notebook</li>
+              <li>Streamlit</li>
+              <li>Matplotlib &amp; Seaborn</li>
+            </ul>
+          </article>
+
+          <article class="skill-card skill-card--wide reveal">
+            <div class="skill-top">
+              <span class="skill-index">02</span>
+              <span class="skill-tag">Core Focus</span>
+            </div>
+            <h3>Mobile App Development</h3>
+            <p>
+              Perancangan dan pengembangan aplikasi Android maupun lintas platform yang terstruktur,
+              mendukung <em>state management</em> modern, peta interaktif, penyimpanan offline, serta
+              notifikasi berbasis cloud.
+            </p>
+            <ul class="chip-list">
+              <li>Android Studio</li>
+              <li>Flutter</li>
+              <li>Dart</li>
+              <li>Clean Architecture</li>
+              <li>Riverpod</li>
+              <li>Hive</li>
+              <li>Firebase</li>
+            </ul>
+          </article>
+
+          <article class="skill-card reveal">
+            <div class="skill-top">
+              <span class="skill-index">03</span>
+            </div>
+            <h3>Web Development</h3>
+            <p>
+              Membangun antarmuka web responsif, sistem informasi kampus, hingga REST API backend dengan
+              autentikasi aman.
+            </p>
+            <ul class="chip-list">
+              <li>Laravel</li>
+              <li>PHP</li>
+              <li>React</li>
+              <li>Vite</li>
+              <li>JavaScript</li>
+              <li>Tailwind CSS</li>
+              <li>HTML &amp; CSS</li>
+              <li>MySQL</li>
+            </ul>
+          </article>
+
+          <article class="skill-card reveal">
+            <div class="skill-top">
+              <span class="skill-index">04</span>
+            </div>
+            <h3>Computer Vision</h3>
+            <p>
+              Eksperimen interaktif deteksi titik wajah dan gestur tangan secara <em>real-time</em>
+              langsung dari kamera.
+            </p>
+            <ul class="chip-list">
+              <li>OpenCV</li>
+              <li>MediaPipe Tasks</li>
+              <li>NumPy</li>
+              <li>Pygame</li>
+            </ul>
+          </article>
+
+          <article class="skill-card reveal">
+            <div class="skill-top">
+              <span class="skill-index">05</span>
+            </div>
+            <h3>Multi-Software &amp; Workflow</h3>
+            <p>
+              Adaptif mempelajari dan mengoperasikan berbagai perangkat lunak pengembangan, analisis,
+              dokumentasi, dan kolaborasi tim.
+            </p>
+            <ul class="chip-list">
+              <li>Git &amp; GitHub</li>
+              <li>VS Code</li>
+              <li>BI &amp; Reporting Tools</li>
+              <li>Database Clients</li>
+              <li>Java</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROYEK -->
+    <section class="section" id="proyek">
+      <div class="container">
+        <div class="section-head section-head--row reveal">
+          <div>
+            <span class="eyebrow">03 / Etalase Proyek</span>
+            <h2>Karya pilihan dari repositori GitHub.</h2>
+          </div>
+
+          <div class="filter-bar" role="tablist" aria-label="Filter kategori proyek">
+            <button class="filter-btn active" type="button" role="tab" aria-selected="true" data-filter="all">Semua</button>
+            <button class="filter-btn" type="button" role="tab" aria-selected="false" data-filter="web">Web</button>
+            <button class="filter-btn" type="button" role="tab" aria-selected="false" data-filter="mobile">Mobile</button>
+            <button class="filter-btn" type="button" role="tab" aria-selected="false" data-filter="data">Data &amp; BI</button>
+            <button class="filter-btn" type="button" role="tab" aria-selected="false" data-filter="cv">Vision</button>
+          </div>
+        </div>
+
+        <div class="projects-grid" id="projectsGrid">
+          <a
+            class="project-card project-card--featured reveal"
+            data-category="web"
+            href="https://github.com/alvinhibatullah/Raise_yourLove"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <div class="project-meta">
+              <span class="project-cat">Web · Creative Coding</span>
+              <span class="project-arrow" aria-hidden="true">↗</span>
+            </div>
+            <h3>Raise Your Love</h3>
+            <p>
+              Animasi web layar penuh bergaya <em>4×4 ordered Bayer dithering pixel art</em> tentang tangan
+              monokrom yang meraih bunga merah crimson — lengkap dengan 64 baris lirik karaoke sinkron,
+              audio-reaktif, serta efek kursor meteor dan kembang api.
+            </p>
+            <div class="project-stack">
+              <span>JavaScript</span>
+              <span>HTML5 Canvas</span>
+              <span>CSS</span>
+              <span>Web Audio</span>
+            </div>
+          </a>
+
+          <a
+            class="project-card reveal"
+            data-category="mobile"
+            href="https://github.com/alvinhibatullah/cuaca"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <div class="project-meta">
+              <span class="project-cat">Mobile · Flutter</span>
+              <span class="project-arrow" aria-hidden="true">↗</span>
+            </div>
+            <h3>Cuaca — Flutter Weather App</h3>
+            <p>
+              Aplikasi pemantau cuaca berarsitektur <em>Clean Architecture</em> dengan <em>Living Sky Header</em>,
+              peta radar 4 layer OpenWeatherMap, cache offline Hive 20 menit, <em>home widget</em>, dan
+              peringatan cuaca terjadwal via Firebase Cloud Functions.
+            </p>
+            <div class="project-stack">
+              <span>Flutter</span>
+              <span>Dart</span>
+              <span>Riverpod</span>
+              <span>Firebase</span>
+            </div>
+          </a>
+
+          <a
+            class="project-card reveal"
+            data-category="web"
+            href="https://github.com/alvinhibatullah/Finance-Frontend-REACT"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <div class="project-meta">
+              <span class="project-cat">Web · Frontend</span>
+              <span class="project-arrow" aria-hidden="true">↗</span>
+            </div>
+            <h3>Fin-Control 2.0 (Frontend)</h3>
+            <p>
+              Dashboard manajemen keuangan pribadi dengan 10 menu navigasi, grafik <em>Pie</em> &amp; <em>Bar</em>
+              Chart.js, pelacak konsumsi rokok, feed berita pasar &amp; harga kripto IDR, asisten chat AI,
+              serta tema gelap/terang.
+            </p>
+            <div class="project-stack">
+              <span>React 19</span>
+              <span>Vite</span>
+              <span>Chart.js</span>
+              <span>Axios</span>
+            </div>
+          </a>
+
+          <a
+            class="project-card reveal"
+            data-category="web"
+            href="https://github.com/alvinhibatullah/Finance-Backend_REACT"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <div class="project-meta">
+              <span class="project-cat">Web · REST API</span>
+              <span class="project-arrow" aria-hidden="true">↗</span>
+            </div>
+            <h3>Finance Backend API</h3>
+            <p>
+              Layanan REST API pasangan Fin-Control 2.0 dengan autentikasi token Laravel Sanctum, isolasi
+              transaksi per pengguna, agregasi saldo bulanan otomatis, dan dukungan kategori kustom.
+            </p>
+            <div class="project-stack">
+              <span>Laravel 13</span>
+              <span>PHP 8.3</span>
+              <span>Sanctum</span>
+              <span>REST API</span>
+            </div>
+          </a>
+
+          <a
+            class="project-card reveal"
+            data-category="data"
+            href="https://github.com/alvinhibatullah/DATA_MINING_TUBES"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <div class="project-meta">
+              <span class="project-cat">Data &amp; BI · Machine Learning</span>
+              <span class="project-arrow" aria-hidden="true">↗</span>
+            </div>
+            <h3>Klasifikasi Serangan Siber UAV</h3>
+            <p>
+              Pipeline CRISP-DM lengkap pada dataset DBMD menggabungkan Random Forest dan K-Means Clustering
+              (<code>k = 3</code>), disertai dashboard Streamlit 4 tab untuk evaluasi model dan simulasi prediksi.
+            </p>
+            <div class="project-stack">
+              <span>Python</span>
+              <span>Scikit-learn</span>
+              <span>Streamlit</span>
+              <span>Jupyter</span>
+            </div>
+          </a>
+
+          <a
+            class="project-card reveal"
+            data-category="web"
+            href="https://github.com/alvinhibatullah/campus-lost-found"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <div class="project-meta">
+              <span class="project-cat">Web · Full-Stack</span>
+              <span class="project-arrow" aria-hidden="true">↗</span>
+            </div>
+            <h3>Campus Lost &amp; Found</h3>
+            <p>
+              Aplikasi web kolaborasi tim untuk pelaporan barang hilang/temuan kampus — dilengkapi login
+              Google OAuth (Socialite), pengajuan klaim kepemilikan, log aktivitas, dan ekspor laporan PDF.
+            </p>
+            <div class="project-stack">
+              <span>Laravel 12</span>
+              <span>Tailwind CSS 4</span>
+              <span>Socialite</span>
+              <span>DomPDF</span>
+            </div>
+          </a>
+
+          <a
+            class="project-card reveal"
+            data-category="data"
+            href="https://github.com/alvinhibatullah/GWE-MODUL-3"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <div class="project-meta">
+              <span class="project-cat">Data &amp; BI · EDA</span>
+              <span class="project-arrow" aria-hidden="true">↗</span>
+            </div>
+            <h3>E-Commerce Sales EDA (GWE 3)</h3>
+            <p>
+              Eksplorasi data transaksi e-commerce dalam 6 bab (14 soal terstruktur): validasi tipe data,
+              <em>data cleaning</em>, visualisasi distribusi <em>univariate</em> &amp; <em>multivariate</em>,
+              hingga hipotesis bisnis.
+            </p>
+            <div class="project-stack">
+              <span>Jupyter</span>
+              <span>Pandas</span>
+              <span>Matplotlib</span>
+              <span>Seaborn</span>
+            </div>
+          </a>
+
+          <a
+            class="project-card reveal"
+            data-category="cv"
+            href="https://github.com/alvinhibatullah/Kicau-Kicau_Mania"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <div class="project-meta">
+              <span class="project-cat">Computer Vision</span>
+              <span class="project-arrow" aria-hidden="true">↗</span>
+            </div>
+            <h3>Kicau Mania Detector</h3>
+            <p>
+              Filter webcam interaktif yang mendeteksi jarak ujung jari telunjuk ke hidung secara
+              <em>real-time</em> untuk memicu audio looping, efek <em>warm glow</em>, dua GIF melayang,
+              partikel cahaya, dan ikon hati.
+            </p>
+            <div class="project-stack">
+              <span>Python</span>
+              <span>OpenCV</span>
+              <span>MediaPipe</span>
+              <span>Pygame</span>
+            </div>
+          </a>
+
+          <a
+            class="project-card reveal"
+            data-category="cv"
+            href="https://github.com/alvinhibatullah/Foto_Blur"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <div class="project-meta">
+              <span class="project-cat">Computer Vision</span>
+              <span class="project-arrow" aria-hidden="true">↗</span>
+            </div>
+            <h3>Peace Blur Detector</h3>
+            <p>
+              Aplikasi webcam ringan yang membaca sendi jari dengan MediaPipe <code>HandLandmarker</code>
+              dan otomatis menerapkan <em>Gaussian Blur</em> layar penuh saat gestur <em>peace sign</em>
+              terdeteksi.
+            </p>
+            <div class="project-stack">
+              <span>Python</span>
+              <span>OpenCV</span>
+              <span>MediaPipe</span>
+            </div>
+          </a>
+
+          <a
+            class="project-card reveal"
+            data-category="web"
+            href="https://github.com/alvinhibatullah/Country-With-a-difficult-clock"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <div class="project-meta">
+              <span class="project-cat">Web · Mini App</span>
+              <span class="project-arrow" aria-hidden="true">↗</span>
+            </div>
+            <h3>Jam Dunia Interaktif</h3>
+            <p>
+              Aplikasi web menampilkan waktu dan tanggal lengkap format <code>id-ID</code> secara
+              <em>real-time</em> dari 5 zona waktu IANA (Jakarta, Tokyo, London, New York, Sydney) dengan
+              kartu <em>toggle</em> dinamis.
+            </p>
+            <div class="project-stack">
+              <span>Laravel 12</span>
+              <span>Blade</span>
+              <span>JavaScript</span>
+            </div>
+          </a>
+        </div>
+
+        <div class="archive-wrap reveal">
+          <button
+            id="archiveToggle"
+            class="archive-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="archivePanel"
+          >
+            <span>Lihat arsip praktikum &amp; repositori lainnya (8)</span>
+            <span class="archive-chevron" aria-hidden="true">+</span>
+          </button>
+
+          <div id="archivePanel" class="archive-panel" hidden>
+            <a href="https://github.com/alvinhibatullah/WAD-TOPS-ALVIN-102022430022" target="_blank" rel="noopener noreferrer" class="archive-item">
+              <span class="archive-name">WAD-TOPS-ALVIN-102022430022</span>
+              <span class="archive-desc">4 Tugas Pendahuluan &amp; 4 Jurnal praktikum Web Application Development</span>
+              <span class="archive-lang">PHP · Laravel ↗</span>
+            </a>
+            <a href="https://github.com/alvinhibatullah/Week6" target="_blank" rel="noopener noreferrer" class="archive-item">
+              <span class="archive-name">Week6</span>
+              <span class="archive-desc">CRUD Sistem Data Mahasiswa berpola MVC sederhana + upload foto</span>
+              <span class="archive-lang">PHP · MySQLi ↗</span>
+            </a>
+            <a href="https://github.com/alvinhibatullah/MYCRUD" target="_blank" rel="noopener noreferrer" class="archive-item">
+              <span class="archive-name">MYCRUD</span>
+              <span class="archive-desc">Latihan dasar operasi CRUD mahasiswa berbasis PHP prosedural</span>
+              <span class="archive-lang">PHP · MySQLi ↗</span>
+            </a>
+            <a href="https://github.com/alvinhibatullah/WEEK2" target="_blank" rel="noopener noreferrer" class="archive-item">
+              <span class="archive-name">WEEK2</span>
+              <span class="archive-desc">6 folder latihan PHP dasar (variabel, kondisi, array, GET/POST, pola)</span>
+              <span class="archive-lang">PHP ↗</span>
+            </a>
+            <a href="https://github.com/alvinhibatullah/COBA-ALL" target="_blank" rel="noopener noreferrer" class="archive-item">
+              <span class="archive-name">COBA-ALL</span>
+              <span class="archive-desc">10 latihan bertahap HTML &amp; CSS dari tag dasar hingga halaman profil</span>
+              <span class="archive-lang">HTML · CSS ↗</span>
+            </a>
+            <a href="https://github.com/alvinhibatullah/latihan" target="_blank" rel="noopener noreferrer" class="archive-item">
+              <span class="archive-name">latihan</span>
+              <span class="archive-desc">Program CLI linear search array &amp; template dasar HTML5</span>
+              <span class="archive-lang">Java · HTML ↗</span>
+            </a>
+            <a href="https://github.com/alvinhibatullah/Claude-Beginner-" target="_blank" rel="noopener noreferrer" class="archive-item">
+              <span class="archive-name">Claude-Beginner-</span>
+              <span class="archive-desc">Repositori inisialisasi untuk catatan &amp; eksperimen pemula Claude</span>
+              <span class="archive-lang">Docs ↗</span>
+            </a>
+            <a href="https://github.com/alvinhibatullah/alvinhibatullah" target="_blank" rel="noopener noreferrer" class="archive-item">
+              <span class="archive-name">alvinhibatullah</span>
+              <span class="archive-desc">Repositori README profil utama GitHub VixhVrios</span>
+              <span class="archive-lang">Profile ↗</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- KONTAK -->
+    <section class="section section--contact" id="kontak">
+      <div class="container">
+        <div class="contact-box reveal">
+          <span class="eyebrow">04 / Kontak</span>
+          <h2>Mari terhubung dan berkolaborasi.</h2>
+          <p>
+            Terbuka untuk diskusi seputar pengolahan data &amp; <em>dashboard</em> (Power BI / Looker Studio),
+            pengembangan aplikasi Android maupun web, atau proyek kolaborasi lainnya.
+          </p>
+
+          <div class="contact-links">
+            <a
+              href="https://www.linkedin.com/in/alvin-hibatullah-b67322328"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="contact-card contact-card--accent"
+            >
+              <span class="contact-label">LinkedIn</span>
+              <span class="contact-handle">in/alvin-hibatullah-b67322328 ↗</span>
+            </a>
+
+            <a
+              href="https://github.com/alvinhibatullah"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="contact-card"
+            >
+              <span class="contact-label">GitHub</span>
+              <span class="contact-handle">github.com/alvinhibatullah ↗</span>
+            </a>
+
+            <a
+              href="https://www.instagram.com/alvin.hibatullah"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="contact-card"
+            >
+              <span class="contact-label">Instagram</span>
+              <span class="contact-handle">@alvin.hibatullah ↗</span>
+            </a>
+
+            <a
+              href="https://telkomuniversity.ac.id"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="contact-card"
+            >
+              <span class="contact-label">Kampus</span>
+              <span class="contact-handle">telkomuniversity.ac.id ↗</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© <span id="year">2026</span> Alvin Hibatullah (VixhVrios)</p>
+      <a href="#top" class="back-top">Kembali ke atas ↑</a>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
 </html>
