@@ -1,22 +1,14 @@
-# alvinhibatullah.github.io — Profil Mahasiswa
+# alvinhibatullah.github.io — Web Profil & Portofolio
 
-Halaman web statis **Profil Mahasiswa** yang di-hosting melalui **GitHub Pages** menggunakan **HTML dan internal CSS murni** tanpa dependensi maupun proses *build*. Situs ini menampilkan foto profil melingkar, tabel biodata akademik **Alvin Hibatullah** (S1 Sistem Informasi, Fakultas Rekayasa Industri, Telkom University — Angkatan 2024), serta deretan tombol tautan menuju akun sosial dan situs kampus.
+Website profil dan portofolio pribadi **Alvin Hibatullah (VixhVrios)** yang dipublikasikan melalui **GitHub Pages** di [alvinhibatullah.github.io](https://alvinhibatullah.github.io/). Dibangun dengan **HTML, CSS, dan JavaScript murni** tanpa *framework* maupun proses *build*, situs ini menampilkan biodata akademik, peran di bidang **Data & Business Intelligence** serta **Software Development (Android & Web)**, etalase proyek GitHub dengan filter kategori, tautan **LinkedIn**, dan mode gelap/terang.
 
 ### Fitur Utama
-- **Satu halaman ringan & mandiri:** seluruh struktur dan styling berada di dalam `index.html` sehingga cepat dimuat di browser.
-- **Foto profil melingkar:** menampilkan aset foto lokal menggunakan `border-radius: 50%` dan `object-fit: cover` agar proporsi tetap rapi.
-- **Tabel biodata terstruktur:** memuat Nama, NIM, Fakultas, Program Studi, dan Angkatan dengan format `border-collapse` rata tengah.
-- **Tombol tautan sosial berbentuk bulat:** menyediakan akses cepat (`target="_blank"`) ke **X**, **GitHub (`@alvinhibatullah`)**, **Instagram (`@alvin.hibatullah`)**, dan situs **Telkom University** dengan efek `:hover`.
-
----
-
-## Ringkasan Konten Halaman
-
-| Bagian | Isi |
-| :--- | :--- |
-| **Foto Profil** | `WhatsApp Image 2025-09-27 at 12.44.14_08305ecb.jpg` (`120×120`, lingkaran) |
-| **Biodata** | Nama, NIM (`102022430022`), Fakultas (*Rekayasa Industri*), Program Studi (*S1 Sistem Informasi*), Angkatan (`2024`) |
-| **Tautan Ikon** | `X` · `GH` (GitHub) · `IG` (Instagram) · `Web` (Telkom University) |
+- **Desain editorial gelap & terang (`dark` / `light`):** default tema gelap yang modern dengan tombol pengalih tema yang tersimpan otomatis di `localStorage`.
+- **Hero & pembingkaian foto profil presisi:** menampilkan status ketersediaan kolaborasi, ringkasan peran, tombol cepat menuju **LinkedIn** & **GitHub**, metrik singkat, foto profil berbingkai `4:5`, serta latar partikel pixel halus yang menghormati `prefers-reduced-motion`.
+- **Tentang & biodata akademik:** memuat profil singkat **Alvin Hibatullah** (`102022430022` · S1 Sistem Informasi, Fakultas Rekayasa Industri, Telkom University — Angkatan 2024).
+- **Grid bento profesi & keahlian:** menyoroti **Data & Business Intelligence** (*Power BI, Looker Studio, Python, Streamlit*), **Mobile App Development** (*Android Studio, Flutter, Firebase*), **Web Development** (*Laravel, React, PHP, MySQL*), **Computer Vision** (*OpenCV, MediaPipe*), dan **Multi-Software & Workflow**.
+- **Etalase proyek interaktif + arsip repositori:** filter kategori (`Semua`, `Web`, `Mobile`, `Data & BI`, `Vision`) untuk 10 proyek pilihan serta panel lipat (*accordion*) berisi 8 repositori praktikum & latihan lainnya.
+- **Responsif & ramah aksesibilitas:** dilengkapi menu navigasi mobile, transisi *scroll-reveal* ringan berbasis `IntersectionObserver`, dan *fallback* aman saat JavaScript atau animasi dinonaktifkan.
 
 ---
 
@@ -24,8 +16,10 @@ Halaman web statis **Profil Mahasiswa** yang di-hosting melalui **GitHub Pages**
 
 ```text
 .
-├── index.html                                           # Halaman utama profil mahasiswa (HTML + CSS)
-├── WhatsApp Image 2025-09-27 at 12.44.14_08305ecb.jpg   # Foto profil yang ditampilkan di halaman
+├── index.html                                           # Struktur konten portofolio (Hero, Tentang, Keahlian, Proyek, Kontak)
+├── style.css                                            # Variabel tema dark/light, tata letak responsif, bento grid, & transisi
+├── script.js                                            # Toggle tema, menu mobile, filter proyek, akordeon arsip, & canvas ambient
+├── WhatsApp Image 2025-09-27 at 12.44.14_08305ecb.jpg   # Foto profil utama
 └── README.md
 ```
 
@@ -33,15 +27,11 @@ Halaman web statis **Profil Mahasiswa** yang di-hosting melalui **GitHub Pages**
 
 ## Cara Menjalankan di Lokal & Publikasi
 
-1. **Akses daring (GitHub Pages):**  
-   Buka `https://alvinhibatullah.github.io/` *(jika GitHub Pages aktif pada branch `main` folder `/ (root)`)*.
-2. **Menjalankan di lokal:**
-   ```bash
-   git clone https://github.com/alvinhibatullah/alvinhibatullah.github.io.git
-   cd alvinhibatullah.github.io
-   ```
-   Buka `index.html` langsung di browser, atau jalankan server lokal Python:
-   ```bash
-   python -m http.server 8000
-   ```
-   Lalu kunjungi `http://localhost:8000`.
+- **Akses langsung (GitHub Pages):** [https://alvinhibatullah.github.io/](https://alvinhibatullah.github.io/) (terbit otomatis dari branch `main` folder `/ (root)`).
+- **Jalankan di lokal:**
+  ```bash
+  git clone https://github.com/alvinhibatullah/alvinhibatullah.github.io.git
+  cd alvinhibatullah.github.io
+  python -m http.server 8000
+  ```
+  Lalu buka `http://localhost:8000` di browser (atau buka langsung file `index.html`).
